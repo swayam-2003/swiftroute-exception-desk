@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data:ro
+    environment:
+      SWIFTROUTE_USE_SQLITE: "0"
+      SWIFTROUTE_DATA_DIR: /data
+      SWIFTROUTE_REFERENCE_NOW: "2026-11-30T10:00:00"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:8080"
+    environment:
+      - VITE_API_PROXY=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
