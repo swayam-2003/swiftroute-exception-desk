@@ -4,7 +4,7 @@
 
 **Live demo URL:** http://localhost:8080 (run `docker compose up --build` in `swiftroute/`, or `http://localhost:5173` with local API + `npm run dev`)
 
-**GitHub (optional):** [Add if published]
+**GitHub (optional):** https://github.com/swayam-2003/swiftroute-exception-desk
 
 ---
 
